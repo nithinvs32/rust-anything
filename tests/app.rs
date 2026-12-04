@@ -1596,6 +1596,8 @@ fn a_library_front_door_names_the_folder_when_no_exports_are_read() {
 
     assert!(!out.status.success(), "{out:?}");
     let error = String::from_utf8_lossy(&out.stderr);
+    assert!(error.contains("--http -- <command>"), "{error}");
+    assert!(!error.contains("--http <"), "{error}");
     assert!(error.contains(&repo_name), "{error}");
     assert!(error.contains("as a library"), "{error}");
     assert!(error.contains(&suggested_command), "{error}");
